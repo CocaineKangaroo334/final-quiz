@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>מבחן זהירות בדרכים</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="login-screen" class="screen active" aria-labelledby="login-title">
+        <div class="login-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">כניסה למערכת</p>
+            <h1 id="login-title">מבחן זהירות בדרכים</h1>
+            <p class="intro">
+              התחברו כתלמידים כדי לבצע את המבחן, או כמנהל כדי לצפות בגיליון התוצאות.
+            </p>
+          </div>
+
+          <div class="login-cards">
+            <article class="login-card">
+              <h2>Student Login</h2>
+              <label for="student-name">Name</label>
+              <input id="student-name" class="form-input" type="text" autocomplete="name" />
+              <label for="student-class">Class</label>
+              <input id="student-class" class="form-input" type="text" autocomplete="off" />
+              <p id="student-error" class="form-error" aria-live="polite"></p>
+              <button id="student-login-btn" class="primary-btn" type="button">Continue</button>
+            </article>
+
+            <article class="login-card">
+              <h2>Admin Login</h2>
+              <label for="admin-password">Password</label>
+              <input id="admin-password" class="form-input" type="password" autocomplete="current-password" />
+              <p id="admin-error" class="form-error" aria-live="polite"></p>
+              <button id="admin-login-btn" class="secondary-btn" type="button">Login</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="home-screen" class="screen" aria-labelledby="home-title">
+        <div class="home-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">תרגול ידע ובטיחות</p>
+            <h1 id="home-title">מבחן זהירות בדרכים</h1>
+            <p class="intro">
+              30 שאלות בעברית, 30 דקות, ותוצאה מלאה בסיום עם פירוט של תשובות נכונות ושגויות.
+            </p>
+            <div class="home-actions">
+              <button id="start-btn" class="primary-btn" type="button" disabled>
+                התחל מבחן
+              </button>
+              <button id="guide-btn" class="secondary-btn" type="button">
+                מדריך וכללים
+              </button>
+            </div>
+            <p id="locked-note" class="locked-note">כדי להתחיל צריך לקרוא את המדריך ולאשר שהכללים ברורים.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <canvas id="hero-canvas" width="720" height="520"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="guide-screen" class="screen" aria-labelledby="guide-title">
+        <div class="panel guide-panel">
+          <div class="screen-heading">
+            <p class="eyebrow">לפני שמתחילים</p>
+            <h2 id="guide-title">כללי המבחן</h2>
+          </div>
+          <div class="guide-grid">
+            <article>
+              <span class="rule-number">1</span>
+              <h3>מבנה המבחן</h3>
+              <p>במבחן יש 30 שאלות על זהירות בדרכים. לכל שאלה יש ארבע אפשרויות: תשובה נכונה אחת ושלוש שגויות.</p>
+            </article>
+            <article>
+              <span class="rule-number">2</span>
+              <h3>זמן</h3>
+              <p>יש 30 דקות לסיים את כל השאלות. כשהזמן נגמר, המבחן נשלח אוטומטית.</p>
+            </article>
+            <article>
+              <span class="rule-number">3</span>
+              <h3>מעבר בין שאלות</h3>
+              <p>אפשר לעבור קדימה ואחורה, לשנות תשובה, ולראות כמה שאלות כבר נענו.</p>
+            </article>
+            <article>
+              <span class="rule-number">4</span>
+              <h3>סיום ותוצאות</h3>
+              <p>בסיום תקבלו ציון מתוך 30, אחוז הצלחה, ופירוט של כל שאלה: מה סימנתם ומה התשובה הנכונה.</p>
+            </article>
+          </div>
+          <div class="guide-actions">
+            <button id="accept-guide-btn" class="primary-btn" type="button">קראתי והבנתי</button>
+            <button id="back-home-btn" class="text-btn" type="button">חזרה למסך הראשי</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen" aria-labelledby="quiz-title">
+        <div class="quiz-topbar">
+          <div>
+            <p class="eyebrow">שאלה <span id="question-number">1</span> מתוך 30</p>
+            <h2 id="quiz-title">מבחן פעיל</h2>
+          </div>
+          <div class="timer-card" aria-live="polite">
+            <span>זמן שנותר</span>
+            <strong id="timer">30:00</strong>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <aside class="progress-panel" aria-label="התקדמות">
+            <div class="progress-header">
+              <span id="answered-count">0</span>
+              <span>שאלות נענו</span>
+            </div>
+            <div id="question-dots" class="question-dots"></div>
+          </aside>
+
+          <article class="question-card">
+            <div class="question-art">
+              <canvas id="question-canvas" width="760" height="330"></canvas>
+            </div>
+            <div class="question-content">
+              <p id="question-topic" class="topic-pill"></p>
+              <h3 id="question-text"></h3>
+              <div id="answers" class="answers"></div>
+            </div>
+            <div class="quiz-actions">
+              <button id="prev-btn" class="secondary-btn" type="button">הקודם</button>
+              <button id="next-btn" class="secondary-btn" type="button">הבא</button>
+              <button id="finish-btn" class="primary-btn" type="button">סיים מבחן</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="results-screen" class="screen" aria-labelledby="results-title">
+        <div class="panel results-panel">
+          <div class="results-hero">
+            <div>
+              <p class="eyebrow">סיכום מבחן</p>
+              <h2 id="results-title">התוצאה שלך</h2>
+              <p id="result-message"></p>
+              <p id="submit-message" class="submit-message"></p>
+            </div>
+            <div class="score-ring">
+              <strong id="score-text">0/30</strong>
+              <span id="percent-text">0%</span>
+            </div>
+          </div>
+          <div class="results-stats">
+            <div><strong id="right-count">0</strong><span>נכונות</span></div>
+            <div><strong id="wrong-count">0</strong><span>שגויות/לא נענו</span></div>
+            <div><strong id="time-used">00:00</strong><span>זמן שימוש</span></div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+          <div class="guide-actions">
+            <button id="restart-btn" class="primary-btn" type="button">נסה שוב</button>
+            <button id="results-home-btn" class="text-btn" type="button">חזרה למסך הראשי</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-screen" class="screen" aria-labelledby="admin-title">
+        <div class="panel admin-panel">
+          <div class="screen-heading">
+            <p class="eyebrow">Admin</p>
+            <h2 id="admin-title">Admin Dashboard</h2>
+          </div>
+          <div class="admin-actions">
+            <button id="view-spreadsheet-btn" class="primary-btn" type="button">View Spreadsheet</button>
+            <button id="admin-logout-btn" class="text-btn" type="button">Back to Login</button>
+          </div>
+          <p class="admin-note">
+            Online results are saved in the Google Sheet connected to your Google Form.
+          </p>
+        </div>
+      </section>
+
+      <section id="spreadsheet-screen" class="screen" aria-labelledby="spreadsheet-title">
+        <div class="panel admin-panel">
+          <div class="screen-heading">
+            <p class="eyebrow">Admin</p>
+            <h2 id="spreadsheet-title">Results Spreadsheet</h2>
+          </div>
+          <div id="empty-results" class="empty-results">No student results yet.</div>
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Class</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="admin-results-body"></tbody>
+            </table>
+          </div>
+          <div class="admin-actions">
+            <button id="spreadsheet-back-btn" class="secondary-btn" type="button">Back to Admin</button>
+            <button id="spreadsheet-login-btn" class="text-btn" type="button">Back to Login</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
